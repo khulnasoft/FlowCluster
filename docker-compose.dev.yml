@@ -73,9 +73,9 @@ services:
     image: postgres:16-alpine
     restart: on-failure
     environment:
-      KHULNASOFT_USER: flowcluster
-      KHULNASOFT_DB: flowcluster
-      KHULNASOFT_PASSWORD: flowcluster
+      POSTGRES_USER: flowcluster
+      POSTGRES_DB: flowcluster
+      POSTGRES_PASSWORD: flowcluster
 
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U flowcluster"]

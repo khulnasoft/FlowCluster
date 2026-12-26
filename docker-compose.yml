@@ -65,9 +65,9 @@ services:
     image: postgres:14-alpine
     restart: on-failure
     environment:
-      KHULNASOFT_USER: flowcluster
-      KHULNASOFT_DB: flowcluster
-      KHULNASOFT_PASSWORD: flowcluster
+      POSTGRES_USER: flowcluster
+      POSTGRES_DB: flowcluster
+      POSTGRES_PASSWORD: flowcluster
 
   caddy:
     image: caddy:2.6.1

@@ -1,6 +1,6 @@
 import random
 from collections import defaultdict
-from flowcluster.flowvluster.client import run_query
+from flowcluster.clickhouse.client import run_query
 
 from flowcluster.models.preferred_replica import PreferredReplica
 

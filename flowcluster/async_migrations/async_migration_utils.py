@@ -18,7 +18,7 @@ logger = structlog.get_logger(__name__)
 
 
 def execute_op(sql: str, args=None, *, query_id: str, timeout_seconds: int = 600, settings=None):
-    from flowcluster.flowvluster.client import run_query
+    from flowcluster.clickhouse.client import run_query
 
     settings = settings if settings else {"max_execution_time": timeout_seconds, "log_comment": query_id}
 

@@ -3,10 +3,10 @@ from collections import defaultdict
 from datetime import datetime
 from typing import Dict, Optional
 from uuid import uuid4
-from flowcluster.flowvluster.client import run_query
+from flowcluster.clickhouse.client import run_query
 from flowcluster.models.backup import ScheduledBackup, ScheduledBackupRun
-from flowcluster.flowvluster.table import table_engine_full
-from flowcluster.flowvluster.clusters import get_node_per_shard
+from flowcluster.clickhouse.table import table_engine_full
+from flowcluster.clickhouse.clusters import get_node_per_shard
 
 from django.conf import settings
 from django.utils import timezone
@@ -119,9 +119,7 @@ def create_table_backup(
     )
 
 
-def create_database_backup(
-    database, bucket, path, aws_key=None, aws_secret=None, base_backup=None, cluster="default", is_sharded=False
-):
+def create_database_backup(database, bucket, path, aws_key=None, aws_secret=None, base_backup=None, cluster="default", is_sharded=False):
     if aws_key is None or aws_secret is None:
         aws_key = settings.AWS_ACCESS_KEY_ID
         aws_secret = settings.AWS_SECRET_ACCESS_KEY

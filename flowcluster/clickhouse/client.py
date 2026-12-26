@@ -2,7 +2,7 @@ import os
 from typing import Dict, Optional
 from clickhouse_pool import ChPool
 from clickhouse_driver import Client
-from flowcluster.flowvluster.queries.sql import EXISTING_TABLES_SQL
+from flowcluster.clickhouse.queries.sql import EXISTING_TABLES_SQL
 from flowcluster.utils import str_to_bool
 from django.core.cache import cache
 from django.conf import settings
@@ -31,7 +31,7 @@ def run_query_on_shards(
     substitute_params: bool = True,
     cluster: Optional[str] = None,
 ):
-    from flowcluster.flowvluster.clusters import get_node_per_shard
+    from flowcluster.clickhouse.clusters import get_node_per_shard
 
     nodes = get_node_per_shard(cluster)
     responses = []

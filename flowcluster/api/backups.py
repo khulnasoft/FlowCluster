@@ -5,7 +5,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework import serializers
 from rest_framework.viewsets import ModelViewSet, GenericViewSet
-from flowcluster.flowvluster import backups
+from flowcluster.clickhouse import backups
 from flowcluster.models.backup import ScheduledBackup
 
 logger = structlog.get_logger(__name__)

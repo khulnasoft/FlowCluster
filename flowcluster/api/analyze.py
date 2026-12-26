@@ -5,8 +5,8 @@ from rest_framework.decorators import action
 
 from django.conf import settings
 
-from flowcluster.flowvluster.client import run_query, existing_system_tables
-from flowcluster.flowvluster.queries.sql import (
+from flowcluster.clickhouse.client import run_query, existing_system_tables
+from flowcluster.clickhouse.queries.sql import (
     SLOW_QUERIES_SQL,
     SCHEMA_SQL,
     QUERY_EXECUTION_COUNT_SQL,

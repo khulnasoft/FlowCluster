@@ -1,4 +1,4 @@
-from flowcluster.flowvluster.client import run_query
+from flowcluster.clickhouse.client import run_query
 
 
 def is_replicated_table(database, table):

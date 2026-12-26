@@ -1,13 +1,3 @@
-<p align="center">
-  <img src="./banner-light.png">
-</p>
-
-
-<p align="center">
-  <img src="./overview.png">
-</p>
-
-
 ## 📈 Open source tool for monitoring and managing ClickHouse clusters
 
 - Get an overview of cluster load and performance
@@ -75,83 +65,6 @@ ClickHouse is fantastic at introspection, providing a lot of metadata about the 
 Beyond monitoring, we also built internal systems and processes for managing the clusters that spanned various platforms. We would use Grafana to look at metrics, SSH into nodes for running operations and using specialized tooling, query via Metabase to dig deeper into the data in the system tables and create dashboards, and then a combination of tools baked into the KhulnaSoft product for further debugging and streamlined operations such as our [async migrations](https://khulnasoft.com/blog/async-migrations) tool, and internal views for listing queries and analyzing their performance.
 
 As a result, we felt it was appropriate to have these tools live in one place. Ultimately, our vision for FlowCluster is that it can both serve the purpose of a pganalyze for the ClickHouse ecosystem, while also including tooling for taking action on insights derived from the analysis.
-
-## 🏗️ Status of the project
-
-FlowCluster is in its early days and we have a lot more features in mind that we'd like to build into it going forward. The code could also use some cleaning up :) As of right now, it is considered Beta software and you should exercise caution when using it in production.
-
-One potential approach is to connect FlowCluster to ClickHouse using a read-only user. In this case, the cluster management features will not work (e.g. operations, query editor), but the analysis toolset will function normally.
-
-FlowCluster was created and is maintained by [KhulnaSoft](https://khulnasoft.com) and [yakkomajuri](https://github.com/yakkomajuri).
-
-## ℹ️ Contributing
-
-Contributions are certainly welcome! However, if you'd like to build a new feature, please open up an issue first.
-
-## ⭐ Features
-
-<h2 align="center">Query performance</h3>
-
-<div style="display: flex">
-  <img src="./slow-queries.png" width="48%">
-  <img src="./normalized-query.png" width="48%">
-</div>
-
-<div style="display: flex">
-  <img src="./query-stats.png" width="48%">
-  <img src="./explain.png" width="48%">
-</div>
-
-<br />
-<h2 align="center">Schema stats</h3>
-
-<div style="display: flex">
-  <img src="./schema.png" width="48%">
-  <img src="./schema-drilldown.png" width="48%">
-</div>
-
-<br />
-<h2 align="center">Query benchmarking</h3>
-
-<div style="display: flex">
-  <img src="./benchmark1.png" width="48%">
-  <img src="./benchmark2.png" width="48%">
-</div>
-
-<br />
-<h2 align="center">Logs</h3>
-
-<p align="center">
-<img src="./logs.png" align="center">
-</p>
-
-<br />
-<h2 align="center">Query editor</h3>
-
-<p align="center">
-<img src="./query-editor.png">
-</p>
-
-<br />
-<h2 align="center">Disk usage</h3>
-
-<p align="center">
-<img src="./disk-usage.png">
-</p>
-
-<br />
-<h2 align="center">Errors</h3>
-
-<p align="center">
-<img src="./errors.png">
-</p>
-
-<br />
-<h2 align="center">Operations</h3>
-
-<p align="center">
-<img src="./operations.png">
-</p>
 
 
 

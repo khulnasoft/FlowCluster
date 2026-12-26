@@ -33,7 +33,7 @@ def setup_periodic_tasks(sender: Celery, **kwargs):
 
 @app.task(track_started=True, ignore_result=False, max_retries=0)
 def run_backup(backup_id: str, incremental: bool = False):
-    from flowcluster.flowvluster import backups
+    from flowcluster.clickhouse import backups
 
     logger.info("Running backup", backup_id=backup_id, incremental=incremental)
 

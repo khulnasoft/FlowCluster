@@ -260,7 +260,7 @@ if TEST:
     celery.current_app.conf.task_eager_propagates = True
 
 
-POSTHOG_PROJECT_API_KEY = get_from_env("POSTHOG_PROJECT_API_KEY", "123456789")
+KHULNASOFT_PROJECT_API_KEY = get_from_env("KHULNASOFT_PROJECT_API_KEY", "123456789")
 
 
 # ClickHouse

@@ -5,7 +5,7 @@ from rest_framework.response import Response
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.serializers import ModelSerializer
 from flowcluster.models import Instance
-from flowcluster.flowvluster import clusters
+from flowcluster.clickhouse import clusters
 
 
 logger = structlog.get_logger(__name__)
