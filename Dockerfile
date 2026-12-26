@@ -1,23 +1,14 @@
-FROM python:3.10
+FROM python:3.8
 
 ENV PYTHONUNBUFFERED 1
+ENV UV_COMPILE_BYTECODE=1
 
 WORKDIR /code
 
-COPY requirements.txt ./
+COPY pyproject.toml uv.lock ./
 
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-    "build-essential" \
-    "git" \
-    "libpq-dev" \
-    "libxmlsec1" \
-    "libxmlsec1-dev" \
-    "libffi-dev" \
-    "pkg-config" \
-    && \
-    rm -rf /var/lib/apt/lists/* && \
-    pip install -r requirements.txt --compile --no-cache-dir
+RUN pip install uv && \
+    uv sync --frozen --no-cache --system --no-dev
 
 
 USER root
