@@ -8,7 +8,9 @@ WORKDIR /code
 COPY pyproject.toml uv.lock ./
 
 RUN pip install uv && \
-    uv sync --frozen --no-cache --system --no-dev
+    uv export --frozen --no-dev --no-emit-project --format requirements-txt > requirements.txt && \
+    uv pip sync --system --no-cache requirements.txt && \
+    rm requirements.txt
 
 
 USER root
